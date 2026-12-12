@@ -23,6 +23,16 @@
       "matchPackageNames": ["home-assistant/**"],
       "matchCurrentValue": "/^(dev|main|master)$/",
       "pinDigests": false
+    },
+    {
+      "description": "HCSEC-2026-64: HashiCorp advises against automated upgrades of Terraform, providers and other HashiCorp software until its investigation ends (https://discuss.hashicorp.com/t/78844). Holds every provider, module and required_version. Remove together with the next rule once HashiCorp withdraws that advice.",
+      "matchManagers": ["terraform"],
+      "enabled": false
+    },
+    {
+      "description": "HCSEC-2026-64: holds the hashicorp/* GitHub Actions. Remove together with the previous rule.",
+      "matchPackageNames": ["hashicorp/**", "terraform"],
+      "enabled": false
     }
   ]
 }
